@@ -10,6 +10,8 @@ const PORT = 3000;
 const STORE_HASH = process.env.STORE_HASH;
 const API_TOKEN = process.env.API_TOKEN;
 const API_BASE = `https://api.bigcommerce.com/stores/${STORE_HASH}/v2`;
+console.log('STORE_HASH:', STORE_HASH);
+console.log('API_TOKEN:', API_TOKEN);
 
 app.use(cors());
 app.use(bodyParser.json());
