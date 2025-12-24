@@ -13,7 +13,11 @@ const API_BASE = `https://api.bigcommerce.com/stores/${STORE_HASH}/v2`;
 
 app.use(cors());
 app.use(bodyParser.json());
-console.log('STORE_HASH:', STORE_HASH);
+// Incoming request logger (shows incoming API calls to this middleware)
+app.use((req, res, next) => {
+    console.log(`[IN] ${req.method} ${req.originalUrl}`);
+    next();
+});
 
 app.post('/api/update-po', async (req, res) => {
     const { orderId, appendText, poNumber } = req.body;
